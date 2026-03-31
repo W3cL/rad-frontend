@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+    <!-- Light blue circular background -->
+    <path
+        android:fillColor="#F0F7FF"
+        android:pathData="M40,40m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+    
+    <!-- Hospital icon (Blue) -->
+    <path
+        android:fillColor="#1A73E8"
+        android:pathData="M52,32h-8v-2h-8v2h-8c-1.8,0 -3,1.2 -3,3v22h22V35c0,-1.8 -1.2,-3 -3,-3zM50,56H30V36h20V56zM34,40h12v2H34V40zM34,44h12v2H34V44zM34,48h12v2H34V48z" />
+</vector>

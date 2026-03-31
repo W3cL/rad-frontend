@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-Ray Unit Details – RadiSafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #E8EDF4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .phone {
+            width: 375px;
+            height: 812px;
+            background: #F9FAFB;
+            border-radius: 44px;
+            box-shadow: 0 32px 80px rgba(0,0,0,0.22), 0 0 0 10px #1a1a1a, 0 0 0 12px #333;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 52px 20px 14px;
+            background: white;
+            border-bottom: 1px solid #F1F5F9;
+            flex-shrink: 0;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 6px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            transition: background 0.15s;
+        }
+        .back-btn:hover { background: #F1F5F9; }
+        .header h1 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0A1629;
+        }
+
+        /* Scroll body */
+        .scroll-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px 20px 110px;
+        }
+        .scroll-body::-webkit-scrollbar { width: 0; }
+
+        /* Backend message banner */
+        .msg-banner {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+            border: 1px solid #BFDBFE;
+            border-radius: 12px;
+            padding: 11px 14px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1D4ED8;
+        }
+        .msg-banner.error {
+            background: linear-gradient(135deg, #FFF1F2, #FFE4E6);
+            border-color: #FECDD3;
+            color: #BE123C;
+        }
+        .msg-banner.show { display: flex; }
+
+        /* Field label */
+        .field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* Manufacturer dropdown */
+        .select-wrap {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .select-wrap select {
+            width: 100%;
+            height: 54px;
+            background: white;
+            border: none;
+            border-radius: 14px;
+            padding: 0 44px 0 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #0A1629;
+            font-family: 'Inter', sans-serif;
+            appearance: none;
+            -webkit-appearance: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            cursor: pointer;
+            outline: none;
+        }
+        .select-wrap select:focus { box-shadow: 0 0 0 2px #BFDBFE, 0 2px 10px rgba(0,0,0,0.07); }
+        .chevron {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        /* Model input */
+        .model-input {
+            width: 100%;
+            height: 54px;
+            background: white;
+            border: none;
+            border-radius: 14px;
+            padding: 0 16px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            color: #0A1629;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .model-input:focus { box-shadow: 0 0 0 2px #BFDBFE, 0 2px 10px rgba(0,0,0,0.07); }
+
+        /* Tube Type buttons */
+        .tube-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .tube-btn {
+            flex: 1;
+            height: 52px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            border: 2px solid #E2E8F0;
+            background: white;
+            color: #64748B;
+        }
+        .tube-btn.active {
+            border-color: #1A73E8;
+            background: #EFF6FF;
+            color: #1A73E8;
+            font-weight: 700;
+        }
+        .tube-btn:hover:not(.active) { background: #F8FAFC; }
+
+        /* Grid toggle row */
+        .grid-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            margin-bottom: 22px;
+        }
+        .grid-row span {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0A1629;
+        }
+
+        /* Toggle switch */
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            cursor: pointer;
+        }
+        .toggle input { opacity: 0; width: 0; height: 0; }
+        .toggle-track {
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            background: #CBD5E1;
+            transition: background 0.25s;
+        }
+        .toggle-track.on { background: #1A73E8; }
+        .toggle-thumb {
+            position: absolute;
+            height: 22px;
+            width: 22px;
+            bottom: 3px;
+            left: 3px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: left 0.25s;
+        }
+        .toggle-thumb.on { left: 25px; }
+
+        /* QA Status card */
+        .qa-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+            border: 1px solid #A7F3D0;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+        }
+        .qa-card .qa-text p:first-child {
+            font-size: 14px;
+            font-weight: 800;
+            color: #065F46;
+        }
+        .qa-card .qa-text p:last-child {
+            font-size: 12px;
+            color: #059669;
+            margin-top: 3px;
+        }
+
+        /* Saved units section */
+        .saved-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .saved-header span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .refresh-btn {
+            background: none;
+            border: none;
+            color: #1A73E8;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        .refresh-btn:hover { background: #EFF6FF; }
+
+        .units-list { display: flex; flex-direction: column; gap: 8px; }
+
+        .unit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 13px 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .unit-card:hover { border-color: #BFDBFE; }
+        .unit-card.selected { border-color: #1A73E8; background: #EFF6FF; }
+        .unit-card .unit-name { font-size: 14px; font-weight: 800; color: #0A1629; }
+        .unit-card .unit-sub { font-size: 12px; color: #64748B; margin-top: 3px; }
+        .saved-badge {
+            background: #EFF6FF;
+            color: #1A73E8;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 22px;
+            color: #94A3B8;
+            font-size: 13px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Confirm button */
+        .confirm-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 20px 24px;
+            background: white;
+            border-top: 1px solid #F1F5F9;
+        }
+        .confirm-btn {
+            width: 100%;
+            height: 56px;
+            background: linear-gradient(135deg, #1A73E8 0%, #1558B0 100%);
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 16px rgba(26,115,232,0.35);
+            transition: all 0.18s;
+        }
+        .confirm-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,115,232,0.45); }
+        .confirm-btn:active { transform: translateY(0); }
+        .confirm-btn:disabled { background: #94A3B8; box-shadow: none; cursor: not-allowed; transform: none; }
+
+        /* Success overlay */
+        .success-overlay {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.94);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            border-radius: 44px;
+            z-index: 10;
+        }
+        .success-overlay.show { display: flex; }
+        .success-icon {
+            width: 72px; height: 72px;
+            background: #ECFDF5;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .success-overlay h2 { font-size: 22px; font-weight: 800; color: #065F46; }
+        .success-overlay p { font-size: 14px; color: #059669; font-weight: 500; max-width: 220px; text-align: center; }
+        .success-overlay button {
+            margin-top: 8px;
+            padding: 12px 32px;
+            background: #1A73E8;
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone">
+    <!-- Header -->
+    <div class="header">
+        <button class="back-btn" onclick="goBack()" title="Go back">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A1629" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+        <h1>X-Ray Unit Details</h1>
+    </div>
+
+    <!-- Scrollable content -->
+    <div class="scroll-body">
+
+        <!-- Backend message banner -->
+        <div class="msg-banner" id="msg-banner">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span id="msg-text"></span>
+        </div>
+
+        <!-- Manufacturer -->
+        <label class="field-label">Manufacturer</label>
+        <div class="select-wrap">
+            <select id="xray-manufacturer" onchange="onManufacturerChange()">
+                <option value="">— Select Manufacturer —</option>
+                <option value="Philips" selected>Philips</option>
+                <option value="Siemens">Siemens</option>
+                <option value="GE Healthcare">GE Healthcare</option>
+                <option value="Canon Medical">Canon Medical</option>
+                <option value="Fujifilm">Fujifilm</option>
+                <option value="Agfa">Agfa</option>
+                <option value="Shimadzu">Shimadzu</option>
+                <option value="Hologic">Hologic</option>
+                <option value="Varex Imaging">Varex Imaging</option>
+            </select>
+            <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </div>
+
+        <!-- Model -->
+        <label class="field-label">Model</label>
+        <input type="text" id="xray-model" class="model-input" placeholder="Scan or enter Model" value="DigitalDiagnost C90">
+
+        <!-- Tube Type -->
+        <label class="field-label">Tube Type</label>
+        <div class="tube-row">
+            <button class="tube-btn active" id="btn-rotating" onclick="selectTube('Rotating')">Rotating</button>
+            <button class="tube-btn" id="btn-fixed" onclick="selectTube('Fixed')">Fixed</button>
+        </div>
+
+        <!-- Grid Available -->
+        <div class="grid-row">
+            <span>Grid Available</span>
+            <div class="toggle" onclick="toggleGrid()">
+                <div class="toggle-track on" id="grid-track"></div>
+                <div class="toggle-thumb on" id="grid-thumb"></div>
+            </div>
+        </div>
+
+        <!-- QA Status -->
+        <div class="qa-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
+                <circle cx="12" cy="12" r="11" fill="#10B981"/>
+                <path d="M7.5 12l3.5 3.5L17 8.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="qa-text">
+                <p>QA Passed</p>
+                <p id="qa-time">Last QA check: 2 days ago</p>
+            </div>
+        </div>
+
+        <!-- Saved Units from Backend -->
+        <div class="saved-header">
+            <span>Saved Units</span>
+            <button class="refresh-btn" onclick="loadUnits()">↻ Refresh</button>
+        </div>
+        <div class="units-list" id="units-list">
+            <div class="empty-state">No saved units yet. Confirm to save.</div>
+        </div>
+
+    </div>
+
+    <!-- Confirm Unit button -->
+    <div class="confirm-bar">
+        <button class="confirm-btn" id="confirm-btn" onclick="confirmUnit()">Confirm Unit</button>
+    </div>
+
+    <!-- Success Overlay -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="11" fill="#10B981"/>
+                <path d="M7 12.5l3.5 3.5L17 8" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <h2>Unit Confirmed!</h2>
+        <p id="success-msg">X-Ray unit details saved successfully.</p>
+        <button onclick="hideSuccess()">Continue →</button>
+    </div>
+</div>
+
+<script>
+const API = 'http://localhost:8000/api';
+let token = null;
+let gridOn = true;
+let tubeType = 'Rotating';
+let savedUnitId = null;
+
+/* ── Auth token from sessionStorage ── */
+window.onload = () => {
+    token = sessionStorage.getItem('rs_token') || null;
+    loadUnits();
+};
+
+/* ── Navigation ── */
+function goBack() {
+    if (document.referrer && document.referrer.includes('127.0.0.1')) {
+        history.back();
+    } else {
+        window.location.href = '/';
+    }
+}
+
+/* ── Tube type toggle ── */
+function selectTube(type) {
+    tubeType = type;
+    document.getElementById('btn-rotating').className = 'tube-btn' + (type === 'Rotating' ? ' active' : '');
+    document.getElementById('btn-fixed').className   = 'tube-btn' + (type === 'Fixed'    ? ' active' : '');
+}
+
+/* ── Grid toggle ── */
+function toggleGrid() {
+    gridOn = !gridOn;
+    document.getElementById('grid-track').className = 'toggle-track' + (gridOn ? ' on' : '');
+    document.getElementById('grid-thumb').className = 'toggle-thumb' + (gridOn ? ' on' : '');
+}
+
+/* ── Manufacturer change ── */
+function onManufacturerChange() { /* state automatically in select.value */ }
+
+/* ── Show message banner ── */
+function showMsg(text, isError = false) {
+    const el = document.getElementById('msg-banner');
+    document.getElementById('msg-text').textContent = text;
+    el.className = 'msg-banner show' + (isError ? ' error' : '');
+    setTimeout(() => { el.className = 'msg-banner'; }, 5000);
+}
+
+/* ── Load saved units ── */
+async function loadUnits() {
+    const list = document.getElementById('units-list');
+    if (!token) {
+        list.innerHTML = '<div class="empty-state">Sign in to view saved units.</div>';
+        return;
+    }
+    list.innerHTML = '<div class="empty-state" style="color:#1A73E8;">Loading…</div>';
+    try {
+        const r = await fetch(`${API}/patients/xray-units/list/`, {
+            headers: { 'Authorization': `Token ${token}` }
+        });
+        const data = await r.json();
+        if (data.units && data.units.length > 0) {
+            showMsg(`${data.count} unit(s) saved — ${data.message}`);
+            list.innerHTML = data.units.map(u => `
+                <div class="unit-card" id="uc-${u.id}" onclick="selectUnit(${u.id},'${u.manufacturer}','${u.model}','${u.tube_type}',${u.grid_available})">
+                    <div>
+                        <div class="unit-name">${u.manufacturer} — ${u.model}</div>
+                        <div class="unit-sub">${u.tube_type} tube &nbsp;·&nbsp; Grid: ${u.grid_available ? '✓ Yes' : '✗ No'}</div>
+                    </div>
+                    <span class="saved-badge">Saved</span>
+                </div>`).join('');
+        } else {
+            list.innerHTML = '<div class="empty-state">No saved units yet. Confirm below to save.</div>';
+        }
+    } catch {
+        list.innerHTML = '<div class="empty-state" style="color:#EF4444;">Could not reach backend.</div>';
+    }
+}
+
+/* ── Select a saved unit ── */
+function selectUnit(id, mfr, model, tube, grid) {
+    document.getElementById('xray-manufacturer').value = mfr;
+    document.getElementById('xray-model').value = model;
+    selectTube(tube);
+    if (grid !== gridOn) toggleGrid();
+    savedUnitId = id;
+
+    document.querySelectorAll('.unit-card').forEach(el => el.classList.remove('selected'));
+    const c = document.getElementById(`uc-${id}`);
+    if (c) c.classList.add('selected');
+    showMsg(`Selected: ${mfr} ${model}`);
+}
+
+/* ── Confirm Unit ── */
+async function confirmUnit() {
+    const mfr   = document.getElementById('xray-manufacturer').value;
+    const model = document.getElementById('xray-model').value;
+
+    if (!mfr || !model) {
+        showMsg('Please select a manufacturer and enter a model.', true);
+        return;
+    }
+
+    const btn = document.getElementById('confirm-btn');
+    btn.textContent = 'Saving…';
+    btn.disabled = true;
+
+    let msg = 'x-ray unit details saved';
+
+    if (token) {
+        try {
+            const r = await fetch(`${API}/patients/xray-units/save/`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Token ${token}` },
+                body: JSON.stringify({ manufacturer: mfr, model, tube_type: tubeType, grid_available: gridOn, qa_passed: true })
+            });
+            const data = await r.json();
+            msg = data.message || msg;
+            if (data.unit) {
+                savedUnitId = data.unit.id;
+                // Also call confirm endpoint
+                await fetch(`${API}/patients/xray-units/confirm/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Token ${token}` },
+                    body: JSON.stringify({ unit_id: savedUnitId })
+                });
+            }
+            await loadUnits();
+        } catch { /* backend offline – still show success */ }
+    }
+
+    btn.textContent = 'Confirm Unit';
+    btn.disabled = false;
+
+    // Show success overlay
+    document.getElementById('success-msg').textContent = `${msg} — ${mfr} ${model}`;
+    document.getElementById('success-overlay').className = 'success-overlay show';
+}
+
+function hideSuccess() {
+    document.getElementById('success-overlay').className = 'success-overlay';
+}
+</script>
+</body>
+</html>

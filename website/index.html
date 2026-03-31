@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadiSafe App Loop - Full Flow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="device-container">
+        <div class="device-notch"></div>
+        <div class="device-screen">
+            <div class="screens-viewport" id="viewport">
+                
+                <!-- Screen 1: Splash -->
+                <div class="screen screen-splash active" id="s1" style="background: linear-gradient(180deg, #1A73E8 0%, #0069D9 100%);">
+                    <div style="text-align: center;">
+                        <div style="width: 140px; height: 140px; background: rgba(255,255,255,0.1); border-radius: 30px; backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; margin: 0 auto; box-shadow: 0 8px 32px rgba(0,0,0,0.1);">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h1 style="color: white; font-size: 36px; font-weight: 800; margin-top: 32px; letter-spacing: -0.5px;">RadiSafe</h1>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 14px; margin-top: 12px; font-weight: 500; max-width: 200px; margin-left: auto; margin-right: auto; line-height: 1.4;">Low Dose Digital X-Ray Optimization Model</p>
+                    </div>
+                </div>
+
+                <!-- Screen 2: Onboarding 1 -->
+                <div class="screen screen-onboarding" id="s2">
+                    <div class="onboarding-illustration">
+                        <div style="width: 240px; height: 240px; background: #F1F7FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="#10B981" style="position: absolute; bottom: 40px; right: 40px;">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="onboarding-content">
+                        <h2 class="onboarding-title">Optimize Patient Dose</h2>
+                        <p class="onboarding-desc">AI-powered decision support for CT and X-Ray parameters. Reduce radiation exposure while maintaining diagnostic image quality.</p>
+                    </div>
+                    <div class="footer-area" style="padding: 0 32px 32px;">
+                        <div class="pagination-dots">
+                            <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+                        </div>
+                        <button class="btn-primary" style="background: #10B981;" onclick="nextScreen()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Screen 3: Onboarding 2 -->
+                <div class="screen screen-onboarding" id="s3">
+                    <div class="onboarding-illustration">
+                        <div style="width: 240px; height: 240px; background: #F1F7FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="#10B981" style="position: absolute; bottom: 40px; right: 40px;">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="onboarding-content">
+                        <h2 class="onboarding-title">Live Clinical Guidance</h2>
+                        <p class="onboarding-desc">Evaluate and preview diagnostic confidence scores in real-time before patient exposure. Ensuring safe thresholds.</p>
+                    </div>
+                    <div class="footer-area" style="padding: 0 32px 32px;">
+                        <div class="pagination-dots">
+                            <div class="dot"></div><div class="dot active"></div><div class="dot"></div>
+                        </div>
+                        <button class="btn-primary" style="background: #10B981;" onclick="nextScreen()">Next</button>
+                    </div>
+                </div>
+
+                <!-- Screen 4: Onboarding 3 -->
+                <div class="screen screen-onboarding" id="s4">
+                    <div class="onboarding-illustration">
+                        <div style="width: 240px; height: 240px; background: #F1F7FF; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative;">
+                            <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="#10B981" style="position: absolute; bottom: 40px; right: 40px;">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="onboarding-content">
+                        <h2 class="onboarding-title">Automated PACS Reporting</h2>
+                        <p class="onboarding-desc">One-tap export of patient dose metrics and diagnostic verification reports directly securely connected into your hospital workflow.</p>
+                    </div>
+                    <div class="footer-area" style="padding: 0 32px 32px;">
+                        <div class="pagination-dots">
+                            <div class="dot"></div><div class="dot"></div><div class="dot active"></div>
+                        </div>
+                        <button class="btn-primary" style="background: #10B981;" onclick="nextScreen()">Get Started</button>
+                    </div>
+                </div>
+
+                <!-- Screen 5: Login -->
+                <div class="screen" id="s5" style="padding: 32px; background: white; justify-content: flex-start;">
+                    <div style="text-align: center; margin-top: 60px;">
+                        <div style="width: 72px; height: 72px; background: #F0F4FF; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1A73E8" stroke-width="1.5">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h2 style="font-size: 28px; font-weight: 800; color: #0A1629; margin-top: 24px;">Welcome Back</h2>
+                        <p style="color: #64748B; font-size: 14px; margin-top: 8px;">Sign in to access optimization tools</p>
+                    </div>
+                    <div style="margin-top: 60px;">
+                        <label class="label-small" style="text-transform: capitalize; color: #64748B;">Email</label>
+                        <input type="text" id="login-email" class="input-field" style="background: #F8FAFC; border: none; padding: 18px;" value="dr.sharma@hospital.com">
+                    </div>
+                    <div style="margin-top: 24px;">
+                        <label class="label-small" style="text-transform: capitalize; color: #64748B;">Password</label>
+                        <input type="password" id="login-password" class="input-field" style="background: #F8FAFC; border: none; padding: 18px;" value="••••••••••••">
+                        <p style="text-align: right; color: #1A73E8; font-size: 13px; font-weight: 600; margin-top: 12px;">Forgot Password?</p>
+                    </div>
+                    <button class="btn-primary" style="margin-top: 40px; background: #2563EB; box-shadow: 0 4px 12px rgba(37,99,235,0.25);" onclick="nextScreen()">Sign In</button>
+                    <div style="text-align: center; margin-top: 24px; color: #64748B; font-size: 14px;">Or</div>
+                    <div style="margin-top: 24px; display: flex; align-items: center; justify-content: center; gap: 12px; font-weight: 600; color: #1E293B;">
+                        🏢 Sign in with Hospital SSO
+                    </div>
+                    <p style="text-align: center; margin-top: 40px; color: #64748B; font-size: 14px;">Don't have an account? <span style="color: #2563EB; font-weight: 700;">Create Account</span></p>
+                </div>
+
+                <!-- Screen 6: Dashboard -->
+                <div class="screen" id="s6" style="background: #F9FAFB; padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                        <div>
+                            <p style="color: #7D8592; font-size: 14px;">Good Morning,</p>
+                            <h2 style="font-size: 22px; font-weight: 800; color: #0A1629;">Dr. Sharma</h2>
+                        </div>
+                        <div style="width: 48px; height: 48px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: var(--rs-shadow-card);">⚙️</div>
+                    </div>
+                    <div class="stat-grid">
+                        <div class="stat-card"><span style="font-size: 24px;">📋</span><span class="label-small">Total Studies</span><span id="dash-total-studies" style="font-size: 20px; font-weight: 800;">0</span></div>
+                        <div class="stat-card"><span style="font-size: 24px;">📉</span><span class="label-small">Avg Reduction</span><span id="dash-avg-reduction" style="font-size: 20px; font-weight: 800;">0%</span></div>
+                    </div>
+                    <button class="btn-primary" style="margin-top: 32px;" onclick="nextScreen()">+ Start New Study</button>
+                    <div style="margin-top: 32px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="font-size: 18px; font-weight: 800;">Recent Studies</h3>
+                            <span onclick="goToReports()" style="font-size: 13px; font-weight: 700; color: #2563EB; cursor: pointer;">View All</span>
+                        </div>
+                        <div id="recent-studies-list" style="margin-top: 16px;">
+                            <div class="study-item"><span>No recent studies</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Screen 7: Select Region -->
+                <div class="screen" id="s7" style="background: #F9FAFB; padding: 24px;">
+                    <h2 style="font-size: 20px; font-weight: 800; margin-top: 40px;">Select Region</h2>
+                    <p style="font-size: 12px; color: #7D8592; margin-top: 4px;">Modality: <span style="color: #10B981; font-weight: bold;">CT Scan</span></p>
+                    <div class="stat-grid" style="margin-top: 24px;">
+                        <div class="region-card" onclick="select(this)"><span>🧠</span><span style="font-size: 14px; font-weight: 800;">Head</span></div>
+                        <div class="region-card selected" onclick="select(this)"><span>🫁</span><span style="font-size: 14px; font-weight: 800;">Chest</span></div>
+                        <div class="region-card" onclick="select(this)"><span>🥨</span><span style="font-size: 14px; font-weight: 800;">Abdomen</span></div>
+                        <div class="region-card" onclick="select(this)"><span>🦴</span><span style="font-size: 14px; font-weight: 800;">Pelvis</span></div>
+                    </div>
+                    <button class="btn-primary" style="margin-top: 40px;" onclick="nextScreen()">Confirm Region</button>
+                </div>
+
+                <!-- Screen 8: Patient Details -->
+                <div class="screen" id="s8" style="background: #F9FAFB; padding: 24px;">
+                    <h2 style="font-size: 20px; font-weight: 800; margin-top: 40px;">Patient Details</h2>
+                    <div style="margin-top: 24px;"><label class="label-small">Patient Name</label><input type="text" id="p-name" class="input-field" value="Aditi Sharma"></div>
+                    <div style="margin-top: 20px;"><label class="label-small">Patient ID</label><input type="text" id="p-id" class="input-field" value="RS-2983"></div>
+                    <div style="display: flex; gap: 16px; margin-top: 20px;"><div style="flex: 1;"><label class="label-small">Age</label><input type="text" id="p-age" class="input-field" value="28"></div><div style="flex: 1;"><label class="label-small">Weight</label><input type="text" id="p-weight" class="input-field" value="62"></div></div>
+                    <button class="btn-primary" style="margin-top: 40px;" onclick="nextScreen()">Next Step ›</button>
+                </div>
+
+
+                <!-- Screen 9: X-Ray Unit Details -->
+                <div class="screen" id="s9" style="background: #F9FAFB; padding: 0; display: flex; flex-direction: column;">
+                    <!-- Header -->
+                    <div style="display: flex; align-items: center; padding: 20px 20px 12px; background: white; border-bottom: 1px solid #F1F5F9;">
+                        <button onclick="prevScreen()" id="xray-back-btn" style="background: none; border: none; cursor: pointer; padding: 8px; margin-right: 8px; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1629" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        </button>
+                        <h2 style="font-size: 20px; font-weight: 800; color: #0A1629; margin: 0;">X-Ray Unit Details</h2>
+                    </div>
+
+                    <!-- Scrollable Content -->
+                    <div style="flex: 1; overflow-y: auto; padding: 24px 20px 100px;">
+
+                        <!-- Backend Message Banner -->
+                        <div id="xray-msg-banner" style="display: none; background: linear-gradient(135deg, #EFF6FF, #DBEAFE); border: 1px solid #BFDBFE; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                            <span id="xray-msg-text" style="color: #1D4ED8; font-size: 13px; font-weight: 600;"></span>
+                        </div>
+
+                        <!-- Manufacturer -->
+                        <label style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Manufacturer</label>
+                        <div style="position: relative; margin-top: 8px; margin-bottom: 20px;">
+                            <select id="xray-manufacturer" onchange="onManufacturerChange()" style="width: 100%; height: 56px; background: white; border: none; border-radius: 14px; padding: 0 44px 0 16px; font-size: 15px; font-weight: 600; color: #0A1629; appearance: none; -webkit-appearance: none; box-shadow: 0 2px 8px rgba(0,0,0,0.08); cursor: pointer; outline: none;">
+                                <option value="">Select Manufacturer</option>
+                                <option value="Philips" selected>Philips</option>
+                                <option value="Siemens">Siemens</option>
+                                <option value="GE Healthcare">GE Healthcare</option>
+                                <option value="Canon Medical">Canon Medical</option>
+                                <option value="Fujifilm">Fujifilm</option>
+                                <option value="Agfa">Agfa</option>
+                                <option value="Shimadzu">Shimadzu</option>
+                            </select>
+                            <svg style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+
+                        <!-- Model -->
+                        <label style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Model</label>
+                        <input type="text" id="xray-model" placeholder="Scan or enter Model" value="DigitalDiagnost C90" style="width: 100%; height: 56px; background: white; border: none; border-radius: 14px; padding: 0 16px; font-size: 15px; color: #0A1629; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-top: 8px; margin-bottom: 20px; box-sizing: border-box; outline: none;">
+
+                        <!-- Tube Type -->
+                        <label style="font-size: 12px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Tube Type</label>
+                        <div style="display: flex; gap: 12px; margin-top: 8px; margin-bottom: 24px;">
+                            <button id="xray-btn-rotating" onclick="selectTubeType('Rotating')" style="flex: 1; height: 52px; border-radius: 14px; border: 2px solid #1A73E8; background: #EFF6FF; color: #1A73E8; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s;">Rotating</button>
+                            <button id="xray-btn-fixed" onclick="selectTubeType('Fixed')" style="flex: 1; height: 52px; border-radius: 14px; border: 2px solid #E2E8F0; background: white; color: #64748B; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s;">Fixed</button>
+                        </div>
+
+                        <!-- Grid Available -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: white; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 24px;">
+                            <span style="font-size: 15px; font-weight: 700; color: #0A1629;">Grid Available</span>
+                            <label style="position: relative; width: 52px; height: 28px; cursor: pointer;">
+                                <input type="checkbox" id="xray-grid" checked style="opacity: 0; width: 0; height: 0;">
+                                <span id="xray-grid-track" onclick="toggleGrid()" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #1A73E8; border-radius: 28px; transition: 0.3s;">
+                                    <span id="xray-grid-thumb" style="position: absolute; height: 22px; width: 22px; left: 27px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"></span>
+                                </span>
+                            </label>
+                        </div>
+
+                        <!-- QA Status -->
+                        <div id="xray-qa-status" style="background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 1px solid #A7F3D0; border-radius: 14px; padding: 16px; margin-bottom: 28px; display: flex; align-items: flex-start; gap: 12px;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:1px;"><circle cx="12" cy="12" r="10" fill="#10B981"/><path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <div>
+                                <p style="font-size: 14px; font-weight: 800; color: #065F46; margin: 0;">QA Passed</p>
+                                <p id="xray-qa-time" style="font-size: 12px; color: #059669; margin: 4px 0 0;">Last QA check: 2 days ago</p>
+                            </div>
+                        </div>
+
+                        <!-- Saved X-Ray Units from Backend -->
+                        <div style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;">
+                            <span style="font-size: 13px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Saved Units</span>
+                            <button onclick="loadXrayUnits()" style="background: none; border: none; color: #1A73E8; font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px;">↻ Refresh</button>
+                        </div>
+                        <div id="xray-units-list" style="display: flex; flex-direction: column; gap: 10px;">
+                            <div style="text-align: center; padding: 20px; color: #94A3B8; font-size: 13px; background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5" style="display: block; margin: 0 auto 8px;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                                No units saved yet. Sign in and confirm to save.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Fixed Bottom Button -->
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: white; border-top: 1px solid #F1F5F9;">
+                        <button onclick="confirmXrayUnit()" id="xray-confirm-btn" style="width: 100%; height: 56px; background: linear-gradient(135deg, #1A73E8, #1558B0); border: none; border-radius: 16px; color: white; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 16px rgba(26,115,232,0.35); transition: all 0.2s; letter-spacing: 0.3px;">Confirm Unit</button>
+                    </div>
+                </div>
+
+                <!-- Screen 10: Exposure Settings -->
+                <div class="screen" id="s10" style="background: #F9FAFB; padding: 24px;">
+                    <h2 style="font-size: 20px; font-weight: 800; margin-top: 40px;">Exposure Settings</h2>
+                    <div style="margin-top: 32px;"><div style="display: flex; justify-content: space-between;"><label class="label-small">kVp</label><span style="color: #10B981; font-weight: 800;">120</span></div><div style="height: 6px; background: #E5E7EB; border-radius: 3px; margin-top: 12px; position: relative;"><div style="width: 65%; height: 100%; background: #10B981; border-radius: 3px;"></div></div></div>
+                    <div style="margin-top: 32px;"><label class="label-small">mAs</label><div style="background: white; padding: 16px; border-radius: 12px; box-shadow: var(--rs-shadow-card); display: flex; justify-content: space-between; align-items: center; margin-top: 8px;"><span style="font-size: 24px; color: #9CA3AF;">-</span><span style="font-size: 24px; font-weight: 800;">200</span><span style="font-size: 24px; color: #10B981;">+</span></div></div>
+                    <button class="btn-primary" style="margin-top: 40px; background: #111827;" onclick="nextScreen()">Optimize Dose</button>
+                </div>
+
+                <!-- Screen 11: Live Guidance -->
+                <div class="screen" id="s11" style="background: #000;">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=500&q=80" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                    <div style="position: absolute; bottom: 20px; left: 20px; right: 20px; background: rgba(255, 255, 255, 0.9); border-radius: 20px; padding: 20px;">
+                        <span style="background: #10B981; color: white; font-size: 10px; font-bold; padding: 4px 8px; border-radius: 4px;">AI LIVE CORE</span>
+                        <p style="font-weight: 800; font-size: 16px; margin-top: 10px;">Diagnostic Confidence: <span style="color: #1A73E8;">94%</span></p>
+                        <button class="btn-primary" style="margin-top: 16px;" onclick="nextScreen()">Proceed</button>
+                    </div>
+                </div>
+
+                <!-- Screen 12: Optimizing -->
+                <div class="screen screen-splash" id="s12">
+                    <div style="width: 60px; height: 60px; border: 4px solid #F0F3F7; border-top-color: #1A73E8; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    <h2 style="font-size: 18px; font-weight: 800; margin-top: 24px;">Optimizing...</h2>
+                </div>
+
+                <!-- Screen 13: Settings Comparison -->
+                <div class="screen" id="s13" style="background: #F8FAFC; padding: 24px;">
+                    <h2 style="font-size: 18px; font-weight: 800; margin-top: 40px;">Settings Comparison</h2>
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <div style="flex: 1; background: white; padding: 16px; border-radius: 12px; text-align: center;"><p style="font-size: 10px; color: #64748B;">Current</p><h3 id="comp-curr-dose" style="font-size: 20px; font-weight: 800;">6.2</h3><p style="font-size: 8px;">mSv Est.</p></div>
+                        <div style="flex: 1; background: #F0FDF4; padding: 16px; border-radius: 12px; text-align: center;"><p style="font-size: 10px; color: #166534;">Optimized</p><h3 id="comp-opt-dose" style="font-size: 20px; font-weight: 800; color: #16A34A;">4.2</h3><p style="font-size: 8px;">mSv Est.</p></div>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 16px; margin-top: 24px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; color: #BABFC8; font-weight: bold;"><span>Param</span><span>Original</span><span>New</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 16px; font-weight: bold;"><span>kVp</span><span id="comp-orig-kvp" style="color: #CBD5E1;">130</span><span id="comp-new-kvp" style="color: #10B981;">120</span></div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 12px; font-weight: bold;"><span>mAs</span><span id="comp-orig-mas" style="color: #CBD5E1;">200</span><span id="comp-new-mas" style="color: #10B981;">180</span></div>
+                    </div>
+                    <button class="btn-primary" style="margin-top: 40px;" onclick="finalizeCalibration()">Finalize report</button>
+                </div>
+
+                <!-- Screen 14: Success -->
+                <div class="screen" id="s14" style="background: white; padding: 24px; justify-content: center; align-items: center;">
+                    <div style="width: 64px; height: 64px; background: #E6F4EA; color: #10B981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px;">✓</div>
+                    <h2 style="font-size: 22px; font-weight: 800; margin-top: 24px;">Done!</h2>
+                    <div class="dose-badge" style="width: 100%;">84% DOSE REDUCED</div>
+                    <button class="btn-primary" style="margin-top: 40px;" onclick="resetApp()">Start Over</button>
+                </div>
+
+                <!-- Screen 15: All Reports -->
+                <div class="screen" id="s15" style="background: #F8FAFC; display: none; flex-direction: column;">
+                    <div style="display: flex; align-items: center; padding: 20px; background: white; border-bottom: 1px solid #F1F5F9; margin-top: 40px;">
+                        <button onclick="prevScreen()" style="background: none; border: none; cursor: pointer; padding: 8px; margin-right: 8px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A1629" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+                        <h2 style="font-size: 20px; font-weight: 800; color: #0A1629; margin: 0;">Recent Reports</h2>
+                    </div>
+                    <div style="flex: 1; padding: 20px; overflow-y: auto;">
+                        <div id="all-reports-list" style="display: flex; flex-direction: column; gap: 12px;">
+                            <!-- Reports populated here -->
+                        </div>
+                    </div>
+                    <div style="padding: 20px; background: white; border-top: 1px solid #F1F5F9;">
+                        <button class="btn-primary" onclick="prevScreen()">Back to Dashboard</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <style>
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</body>
+</html>

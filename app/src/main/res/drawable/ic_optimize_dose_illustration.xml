@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="260dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+    <!-- Light blue circular background -->
+    <path
+        android:fillColor="#EBF5FF"
+        android:pathData="M100,100m-90,0a90,90 0,1 1,180 0a90,90 0,1 1,-180 0" />
+    
+    <!-- Pulse wave (Blue) -->
+    <path
+        android:pathData="M70,100 L90,100 L95,85 L105,115 L110,100 L130,100"
+        android:strokeColor="#1A73E8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+        
+    <!-- Energy/Bolt icon (Green) -->
+    <path
+        android:fillColor="#34A853"
+        android:pathData="M145,145 L135,160 L145,160 L140,175 L155,155 L145,155 L150,145 Z" />
+</vector>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadiSafe - Scan Analysis Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .result-card { border-radius: 28px; border: none; box-shadow: 0 15px 45px rgba(0,0,0,0.06); background: white; padding: 50px; margin-top: 40px; margin-bottom: 60px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        .analysis-header { border-bottom: 1.5px solid #f1f5f9; padding-bottom: 25px; margin-bottom: 35px; display: flex; justify-content: space-between; align-items: center; }
+        .score-display { text-align: center; background: #f8fafc; border-radius: 20px; padding: 25px; border: 1.5px solid #e2e8f0; }
+        .score-number { font-size: 56px; font-weight: 900; color: #2563eb; line-height: 1; }
+        .score-label { font-size: 14px; color: #64748b; text-transform: uppercase; font-weight: 800; margin-top: 5px; }
+        .pacs-badge { background: #dcfce7; color: #15803d; padding: 8px 18px; border-radius: 30px; font-size: 13px; font-weight: 700; border: 1px solid #bbf7d0; display: inline-flex; align-items: center; gap: 8px; }
+        .pacs-dot { width: 8px; height: 8px; background: #16a34a; border-radius: 50%; }
+        .img-preview { border-radius: 20px; width: 100%; box-shadow: 0 8px 24px rgba(0,0,0,0.05); border: 2px solid #f1f5f9; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; height: 400px; }
+        .img-preview img { max-width: 100%; max-height: 100%; transition: scale 0.3s ease; }
+        .clinical-parameters { background: #fdfdfd; border-radius: 18px; padding: 24px; border: 1.5px solid #f1f5f9; margin-top: 25px; }
+        .param-item { margin-bottom: 10px; display: flex; justify-content: space-between; border-bottom: 1px dashed #f1f5f9; padding-bottom: 8px; }
+        .param-label { color: #64748b; font-size: 14px; font-weight: 600; }
+        .param-val { color: #0f172a; font-weight: 800; }
+        .feedback-box { background: #eff6ff; border-radius: 18px; padding: 24px; border: 1.5px solid #dbeafe; margin-top: 30px; }
+        .feedback-box h4 { font-size: 16px; font-weight: 800; color: #1d4ed8; margin-bottom: 12px; }
+        .feedback-box p { color: #4b5563; font-size: 15px; margin: 0; line-height: 1.5; font-weight: 500; }
+        .btn-new-scan { background: #0f172a; color: white; padding: 14px 30px; border-radius: 14px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.2s; margin-top: 40px; }
+        .btn-new-scan:hover { background: #334155; transform: translateY(-2px); color: white; }
+        .quality-label-good { color: #10b981; }
+        .quality-label-moderate { color: #f59e0b; }
+        .quality-label-poor { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="result-card">
+            <div class="analysis-header">
+                <div>
+                    <h5 style="margin: 0; color: #64748b; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px;">AI Analysis Result</h5>
+                    <h2 style="font-weight: 800; color: #0f172a; margin-top: 5px;">CT Scan Report</h2>
+                </div>
+                <div class="pacs-badge">
+                    <div class="pacs-dot"></div> {{ pacs_status }}
+                </div>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-md-7">
+                    <div class="img-preview">
+                        <img src="{{ scan.image.url }}" alt="Analyzed CT Scan">
+                    </div>
+                </div>
+                <div class="col-md-5 d-flex flex-column justify-content-between">
+                    <div class="score-display">
+                        <div class="score-number {% if scan.result_label == 'Invalid' %}text-danger{% endif %}">
+                            {{ scan.result_score }}%
+                        </div>
+                        <div class="score-label">Diagnostic Quality Score</div>
+                        <div class="mt-3 fw-bold quality-label-{% if scan.result_label == 'Invalid' %}poor{% else %}{{ scan.result_label|lower }}{% endif %}" style="font-size: 22px;">
+                            {{ scan.result_label }}
+                            {% if scan.result_label == 'Invalid' %} - Analysis Aborted{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="clinical-parameters">
+                        <h6 style="font-weight: 800; font-size: 13px; margin-bottom: 20px; color: #475569; text-transform: uppercase;">Scan Parameters</h6>
+                        <div class="param-item">
+                            <span class="param-label">Region</span>
+                            <span class="param-val">{{ scan.region }}</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">kVp</span>
+                            <span class="param-val">{{ scan.kvp }}</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">mAs</span>
+                            <span class="param-val">{{ scan.mas }}</span>
+                        </div>
+                        <div class="param-item">
+                            <span class="param-label">Pitch</span>
+                            <span class="param-val">{{ scan.pitch }}</span>
+                        </div>
+                        <div class="param-item" style="border-top: 1.5px solid #2563eb; padding-top: 12px; margin-top: 12px;">
+                            <span class="param-label" style="color: #2563eb;">Estimated Dose</span>
+                            <span class="param-val" style="color: #2563eb;">{{ scan.result_dose }} mSv</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-box">
+                <h4>Dynamic Clinical Feedback</h4>
+                <p>{{ scan.feedback }}</p>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'ct_module:upload' %}" class="btn-new-scan">Analyze New Scan</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
